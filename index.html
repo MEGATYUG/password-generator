@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Generator</title>
+    <link rel="shortcut icon" href="1.ico" type="image/x-icon">
+    
+    <style>
+        body {
+            background: #4A6987;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none; /* Запрет выделения текста */
+        }
+        .win7-box {
+            background: #F0F0F0;
+            width: 460px;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #CCC;
+            box-sizing: border-box;
+        }
+        img.icon { width: 64px; height: 64px; margin-bottom: 15px; }
+        h1 { color: #333; font-size: 22px; margin-bottom: 10px; }
+        p { color: #444; font-size: 14px; line-height: 1.5; margin-bottom: 25px; }
+        
+        .btn {
+            background: linear-gradient(to bottom, #FFF, #E1E1E1);
+            border: 1px solid #8E8E8E;
+            padding: 7px 25px;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 3px;
+            transition: all 0.15s;
+            display: inline-block;
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+        }
+        .btn:hover { 
+            background: linear-gradient(to bottom, #EAF6FF, #D5EBFF); 
+            border: 1px solid #3C7FB1; 
+            box-shadow: inset 0 0 1px #FFF;
+        }
+        .btn:active {
+            background: linear-gradient(to bottom, #D0E8FF, #BBDDFF);
+            border: 1px solid #2C628F;
+        }
+
+        #loading-screen { display: none; }
+        .progress-container {
+            width: 100%;
+            height: 24px;
+            background: #FFF;
+            border: 1px solid #A0A0A0;
+            margin: 20px 0;
+            padding: 2px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4A90E2;
+            width: 0%;
+            border-radius: 1px;
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.2) 10px, rgba(255,255,255,0.2) 20px);
+            transition: width 3.5s cubic-bezier(0.1, 0.7, 0.3, 1);
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 2px #4A90E2; }
+            to { box-shadow: 0 0 8px #4A90E2, inset 0 0 5px rgba(255,255,255,0.5); }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+<div class="win7-box" id="main-view">
+    <img src="1.ico" class="icon" alt="icon">
+    <h1>Password Generator</h1>
+    <p>
+        <strong>Забудьте о «123456» — доверьте защиту профессионалам!</strong><br>
+        Наш генератор паролей поможет вам создать надежную защиту для любых аккаунтов. Удобный интерфейс, мгновенная генерация и уверенность в безопасности.
+    </p>
+    <button class="btn" onclick="startDownloadSequence()">Скачать установщик</button>
+</div>
+
+<div class="win7-box" id="loading-screen">
+    <img src="1.ico" class="icon" alt="icon">
+    <h2 id="status" style="font-size: 18px; margin-bottom: 5px;">Подготовка файлов...</h2>
+    <div class="progress-container">
+        <div class="progress-fill" id="fill"></div>
+    </div>
+    <div id="final-btn" style="display:none; margin-top: 15px;">
+        <a href="Password Generator Setup.exe" class="btn">Начать загрузку Password Generator Setup.exe</a>
+    </div>
+</div>
+
+<script>
+    function startDownloadSequence() {
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('loading-screen').style.display = 'block';
+        
+        let fill = document.getElementById('fill');
+        setTimeout(() => { 
+            fill.style.width = '100%'; 
+        }, 150);
+        
+        setTimeout(() => {
+            document.getElementById('status').innerText = 'Всё готово!';
+            document.getElementById('final-btn').style.display = 'block';
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
